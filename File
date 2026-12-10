@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Bar BQ — Digital Menu & Order</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --surface: #1d1916;
+      --surface-2: #28221e;
+      --border: #3a312b;
+      --accent: #e87a24;
+      --accent-hover: #ff8c33;
+      --whatsapp: #25d366;
+      --text: #f7f3ef;
+      --muted: #b5a99e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 110px; line-height: 1.45; }
+
+    header {
+      background: linear-gradient(135deg, #2a180d 0%, #14110f 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; }
+    .brand h1 { font-size: 1.45rem; letter-spacing: 0.4px; color: #fff; }
+    .brand span { font-size: 0.8rem; color: var(--accent); font-weight: 600; display: block; }
+    .tax-note { font-size: 0.72rem; color: var(--muted); max-width: 900px; margin: 6px auto 0; }
+
+    .controls { max-width: 900px; margin: 14px auto 0; }
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab.active { background: var(--accent); color: #12100e; border-color: var(--accent); font-weight: 700; }
+
+    main { max-width: 900px; margin: 0 auto; padding: 14px 16px; }
+    .category-section { margin-bottom: 26px; }
+    .category-title {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .category-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-top { display: flex; gap: 12px; align-items: flex-start; }
+    .dish-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .dish-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .dish-info h3 { font-size: 0.98rem; font-weight: 650; color: #fff; }
+    .dish-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .dish-price { font-size: 0.92rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+
+    .variant-row { display: flex; gap: 6px; margin-top: 4px; }
+    .variant-btn {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .variant-btn.active { border-color: var(--accent); color: #fff; background: rgba(232, 122, 36, 0.16); font-weight: 600; }
+
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+    .note-toggle {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .item-note-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+    .item-note-input.show { display: block; }
+
+    .qty-box { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .btn-add {
+      background: var(--accent);
+      color: #12100e;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-val { font-size: 0.9rem; font-weight: 700; min-width: 18px; text-align: center; }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      max-width: 868px;
+      margin: 0 auto;
+      background: var(--accent);
+      color: #12100e;
+      padding: 14px 18px;
+      border-radius: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      cursor: pointer;
+      z-index: 50;
+    }
+    .cart-bar.show { display: flex; }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 20px 20px 0 0;
+      padding: 20px 18px 26px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .cart-item-title { font-size: 0.92rem; font-weight: 600; }
+    .cart-item-meta { font-size: 0.78rem; color: var(--muted); }
+
+    .field-group { margin-top: 12px; }
+    .field-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .field-group input, .field-group select, .field-group textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 16px 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #0b1f12;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div>
+      <span>DIGITAL MENU & TABLE ORDERING</span>
+      <h1>Grand Bar BQ</h1>
+    </div>
+    <div style="text-align:right; font-size:0.78rem; color:var(--muted);">
+      Instant Kitchen<br><strong style="color:var(--whatsapp);">WhatsApp Order</strong>
+    </div>
+  </div>
+  <div class="tax-note">* All prices are in PKR and subject to applicable Govt. taxes.</div>
+  <div class="controls">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search Karahi, Tikka, Kebab, Naan, Drinks..." />
+    <div class="tabs" id="categoryTabs"></div>
+  </div>
+</header>
+
+<main id="menuContainer"></main>
+
+<div class="cart-bar" id="cartBar" onclick="openModal()">
+  <span id="cartCountText">0 Items</span>
+  <span>Review & Send to Kitchen →</span>
+  <span id="cartTotalText">Rs. 0</span>
+</div>
+
+<div class="modal-backdrop" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Your Order Summary</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div id="cartItemsList"></div>
+
+    <div class="field-group">
+      <label>Order Type</label>
+      <select id="orderType" onchange="toggleTableField()">
+        <option value="Dine-In">Dine-In (At Restaurant Table)</option>
+        <option value="Takeaway">Takeaway / Pickup</option>
+      </select>
+    </div>
+
+    <div class="field-group" id="tableFieldGroup">
+      <label>Table Number</label>
+      <input type="text" id="tableNumber" placeholder="e.g. Table 4" />
+    </div>
+
+    <div class="field-group">
+      <label>Customer Name (Optional)</label>
+      <input type="text" id="customerName" placeholder="Your name" />
+    </div>
+
+    <div class="field-group">
+      <label>Kitchen Specifications / Cooking Instructions</label>
+      <textarea id="orderNotes" rows="2" placeholder="e.g. Medium spicy, extra raita, serve naan hot..."></textarea>
+    </div>
+
+    <div class="total-row">
+      <span>Estimated Subtotal</span>
+      <span id="modalTotal">Rs. 0</span>
+    </div>
+
+    <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">
+      Send Order on WhatsApp to Kitchen
+    </button>
+  </div>
+</div>
+
+<script>
+  const KITCHEN_WHATSAPP = "923491280070";
+
+  // You can optionally add an `img: "https://..."` property to any item below to show a real dish photo.
+  const MENU_DATA = [
+    {
+      category: "Love at First Bite",
+      subtitle: "Starters & Appetizers",
+      emoji: "🍗",
+      items: [
+        { id: "bbq-wings", name: "BBQ Chicken Wings", variants: [{ label: "Standard", price: 650 }] },
+        { id: "shish-tawook", name: "Shish Tawook", variants: [{ label: "Standard", price: 650 }] },
+        { id: "hummus-pita", name: "Hummus with Grilled Pita", variants: [{ label: "Standard", price: 1000 }] }
+      ]
+    },
+    {
