@@ -1,33 +1,33 @@
 const KITCHEN_PHONE = "923491280070";
 
 const STOCK_PHOTOS = {
-  wings: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80",
-  tawook: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80",
-  hummus: "https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=800&q=80",
-  kebab: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80",
-  chops: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-  bbq: "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80",
-  rotisserie: "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
-  karahi: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
-  handi: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80",
-  seafood: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80",
-  prawns: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=800&q=80",
-  rice: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80",
-  naan: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80",
-  dessert: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80",
-  drink: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80",
-  side: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
-  fries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
+  wings: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Chicken_wings.jpg/800px-Chicken_wings.jpg",
+  tawook: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Shish_taouk.jpg/800px-Shish_taouk.jpg",
+  hummus: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Hummus_from_thebibliography.jpg/800px-Hummus_from_thebibliography.jpg",
+  kebab: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Seekh_kabab.jpg/800px-Seekh_kabab.jpg",
+  chops: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Grilled_lamb_chops.jpg/800px-Grilled_lamb_chops.jpg",
+  bbq: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Chicken_tikka.jpg/800px-Chicken_tikka.jpg",
+  rotisserie: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Rotisserie_chicken.jpg/800px-Rotisserie_chicken.jpg",
+  karahi: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Chicken_karahi.jpg/800px-Chicken_karahi.jpg",
+  handi: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Butter_chicken.jpg/800px-Butter_chicken.jpg",
+  seafood: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Grilled_fish.jpg/800px-Grilled_fish.jpg",
+  prawns: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Grilled_prawns.jpg/800px-Grilled_prawns.jpg",
+  rice: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Chicken_biryani.jpg/800px-Chicken_biryani.jpg",
+  naan: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Garlic_naan.jpg/800px-Garlic_naan.jpg",
+  dessert: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Gulab_jamun_%28dessert%29.jpg/800px-Gulab_jamun_%28dessert%29.jpg",
+  drink: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lemonade_with_mint.jpg/800px-Lemonade_with_mint.jpg",
+  side: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Garden_salad.jpg/800px-Garden_salad.jpg",
+  fries: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/French_fries.jpg/800px-French_fries.jpg"
 };
 
 function fallbackSvgDataUrl(label) {
-  const clean = String(label || "Grand Bar BQ").slice(0, 22);
+  const clean = String(label || "Grand Bar BQ").slice(0, 24);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
-    <rect width="600" height="360" fill="#231c18"/>
-    <circle cx="300" cy="145" r="56" fill="#3a2c22"/>
-    <text x="300" y="160" text-anchor="middle" fill="#e87a24" font-size="38" font-family="Arial, sans-serif" font-weight="bold">BBQ</text>
-    <text x="300" y="232" text-anchor="middle" fill="#faf6f2" font-size="22" font-family="Arial, sans-serif" font-weight="bold">${clean}</text>
-    <text x="300" y="264" text-anchor="middle" fill="#b8aba0" font-size="14" font-family="Arial, sans-serif">Grand Bar BQ Kitchen Catalog</text>
+    <rect width="600" height="360" fill="#fff7ed"/>
+    <circle cx="300" cy="142" r="54" fill="#ffedd5" stroke="#fdba74" stroke-width="3"/>
+    <text x="300" y="156" text-anchor="middle" fill="#c2410c" font-size="34" font-family="Arial, sans-serif" font-weight="bold">BBQ</text>
+    <text x="300" y="232" text-anchor="middle" fill="#1c1917" font-size="22" font-family="Arial, sans-serif" font-weight="bold">${clean}</text>
+    <text x="300" y="264" text-anchor="middle" fill="#78716c" font-size="14" font-family="Arial, sans-serif">Grand Bar BQ Kitchen Catalog</text>
   </svg>`;
   return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
