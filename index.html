@@ -11,7 +11,6 @@
       --surface-2: #28221e;
       --border: #3a312b;
       --accent: #e87a24;
-      --accent-hover: #ff8c33;
       --whatsapp: #25d366;
       --text: #f7f3ef;
       --muted: #b5a99e;
@@ -64,7 +63,6 @@
       font-size: 0.82rem;
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.15s;
     }
     .tab.active { background: var(--accent); color: #12100e; border-color: var(--accent); font-weight: 700; }
 
@@ -169,7 +167,6 @@
     }
     .qty-val { font-size: 0.9rem; font-weight: 700; min-width: 18px; text-align: center; }
 
-    /* Floating Cart Bar */
     .cart-bar {
       position: fixed;
       bottom: 14px;
@@ -191,7 +188,6 @@
     }
     .cart-bar.show { display: flex; }
 
-    /* Checkout Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -258,10 +254,6 @@
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
   </style>
 </head>
@@ -270,7 +262,7 @@
 <header>
   <div class="brand">
     <div>
-      <span>DIGITAL MENU & TABLE ORDERING</span>
+      <span>DIGITAL MENU &amp; TABLE ORDERING</span>
       <h1>Grand Bar BQ</h1>
     </div>
     <div style="text-align:right; font-size:0.78rem; color:var(--muted);">
@@ -284,11 +276,11 @@
   </div>
 </header>
 
-<main id="menuContainer"></main>
+<main id="menuContainer">Loading menu...</main>
 
 <div class="cart-bar" id="cartBar" onclick="openModal()">
   <span id="cartCountText">0 Items</span>
-  <span>Review & Send to Kitchen →</span>
+  <span>Review &amp; Send to Kitchen &rarr;</span>
   <span id="cartTotalText">Rs. 0</span>
 </div>
 
@@ -296,7 +288,7 @@
   <div class="modal">
     <div class="modal-header">
       <h2>Your Order Summary</h2>
-      <button class="close-btn" onclick="closeModal()">✕</button>
+      <button class="close-btn" onclick="closeModal()">&#10005;</button>
     </div>
 
     <div id="cartItemsList"></div>
@@ -338,7 +330,6 @@
 <script>
   const KITCHEN_WHATSAPP = "923491280070";
 
-  // You can optionally add an `img: "https://..."` property to any item below to show a real dish photo.
   const MENU_DATA = [
     {
       category: "Love at First Bite",
@@ -351,3 +342,403 @@
       ]
     },
     {
+      category: "Meet with Meat",
+      subtitle: "Signature Kebabs & Chops",
+      emoji: "🍢",
+      items: [
+        { id: "chicken-reshmi", name: "Chicken Reshmi Kebab", variants: [{ label: "Standard", price: 999 }] },
+        { id: "beef-seekh", name: "Beef Seekh Kebab", variants: [{ label: "Standard", price: 1050 }] },
+        { id: "beef-dhaga", name: "Beef Dhaga Kebab", variants: [{ label: "Standard", price: 1050 }] },
+        { id: "grand-beef-fry", name: "Grand Beef Fry Kebab", variants: [{ label: "Standard", price: 1200 }] },
+        { id: "mutton-chops", name: "Mutton Chops", variants: [{ label: "Standard", price: 2200 }] }
+      ]
+    },
+    {
+      category: "On the Spear",
+      subtitle: "Charcoal BBQ & Rotisserie",
+      emoji: "🔥",
+      items: [
+        { id: "chicken-tikka", name: "Chicken Tikka", variants: [{ label: "Standard", price: 550 }] },
+        { id: "chicken-malai-boti", name: "Chicken Malai Boti", variants: [{ label: "Standard", price: 999 }] },
+        { id: "chicken-chatakh-boti", name: "Chicken Chatakh Boti", variants: [{ label: "Standard", price: 999 }] },
+        { id: "grilled-chicken-liver", name: "Grilled Chicken Liver", variants: [{ label: "Standard", price: 600 }] },
+        { id: "beef-behari-boti", name: "Beef Behari Boti", variants: [{ label: "Standard", price: 1050 }] },
+        { id: "rotisserie-chicken", name: "Rotisserie Chicken", desc: "Served with baked potatoes", variants: [{ label: "Half", price: 1200 }, { label: "Full", price: 2400 }] }
+      ]
+    },
+    {
+      category: "From the Fire to the Frypan",
+      subtitle: "Karahi & Tawa Specialties",
+      emoji: "🥘",
+      items: [
+        { id: "peshawari-chicken", name: "Peshawari Chicken Karahi", variants: [{ label: "Half", price: 1200 }, { label: "Full", price: 2400 }] },
+        { id: "swati-white-chicken", name: "Swati White Chicken Karahi", variants: [{ label: "Half", price: 1300 }, { label: "Full", price: 2500 }] },
+        { id: "black-pepper-chicken", name: "Black Pepper Chicken Karahi", variants: [{ label: "Half", price: 1300 }, { label: "Full", price: 2400 }] },
+        { id: "shahi-koyla-chicken", name: "Shahi Koyla Chicken Karahi", variants: [{ label: "Half", price: 1300 }, { label: "Full", price: 2400 }] },
+        { id: "peshawari-mutton", name: "Peshawari Mutton Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
+        { id: "mughlai-mutton", name: "Mughlai Mutton Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
+        { id: "shinwari-mutton", name: "Shinwari Mutton Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
+        { id: "prawns-karahi", name: "Prawns Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
+        { id: "chapli-kebab", name: "Chapli Kebab", desc: "Takhatbai Style", variants: [{ label: "Standard", price: 800 }] }
+      ]
+    },
+    {
+      category: "Potluck",
+      subtitle: "Handi, Nihari & Traditional Curries",
+      emoji: "🍲",
+      items: [
+        { id: "chicken-makhni-handi", name: "Chicken Makhni Handi", variants: [{ label: "Standard", price: 2000 }] },
+        { id: "chicken-paneer-reshmi", name: "Chicken Paneer Reshmi Handi", variants: [{ label: "Standard", price: 2000 }] },
+        { id: "brain-masala", name: "Brain Masala", variants: [{ label: "Standard", price: 1500 }] },
+        { id: "mix-katakat", name: "Mix Katakat", variants: [{ label: "Standard", price: 1500 }] },
+        { id: "akbari-nihari", name: "Akbari Nihari", variants: [{ label: "Standard", price: 750 }] },
+        { id: "akbari-shahi-nihari", name: "Akbari Shahi Nihari", desc: "Maghaz & Nalli", variants: [{ label: "Standard", price: 1200 }] },
+        { id: "palak-paneer", name: "Palak Paneer", variants: [{ label: "Standard", price: 900 }] },
+        { id: "alo-tarkari", name: "Alo Tarkari", variants: [{ label: "Standard", price: 450 }] },
+        { id: "shahi-sabzi-mix", name: "Shahi Sabzi Mix", variants: [{ label: "Standard", price: 350 }] }
+      ]
+    },
+    {
+      category: "Native Jetty Specials",
+      subtitle: "Fresh Seafood & Grill",
+      emoji: "🐟",
+      items: [
+        { id: "flamed-pomfret", name: "Flamed Pomfret", variants: [{ label: "Standard", price: 2800 }] },
+        { id: "surmai-tawa", name: "Surmai Tawa", variants: [{ label: "Standard", price: 1500 }] },
+        { id: "grilled-fish", name: "Grilled Fish", variants: [{ label: "Standard", price: 2700 }] },
+        { id: "grilled-bbq-prawns", name: "Grilled BBQ Prawns", variants: [{ label: "Standard", price: 2200 }] }
+      ]
+    },
+    {
+      category: "Chaawal ke Saath",
+      subtitle: "All items served with rice",
+      emoji: "🍚",
+      items: [
+        { id: "smoked-mongolian-beef", name: "Smoked Mongolian Beef", desc: "Served with rice", variants: [{ label: "Standard", price: 1200 }] },
+        { id: "kashmiri-chicken", name: "Sweet & Spicy Kashmiri Chicken", desc: "Served with rice", variants: [{ label: "Standard", price: 1200 }] }
+      ]
+    },
+    {
+      category: "Tawa & Tandoor",
+      subtitle: "Freshly Baked Breads",
+      emoji: "🫓",
+      items: [
+        { id: "plain-naan", name: "Plain Naan", variants: [{ label: "Standard", price: 55 }] },
+        { id: "roghni-naan", name: "Roghni Naan", variants: [{ label: "Standard", price: 90 }] },
+        { id: "garlic-naan", name: "Garlic Naan", variants: [{ label: "Standard", price: 90 }] },
+        { id: "khandhari-naan", name: "Khandhari Naan", variants: [{ label: "Standard", price: 150 }] },
+        { id: "puri-paratha", name: "Puri Paratha", variants: [{ label: "Standard", price: 150 }] },
+        { id: "bay-chetay-sheermal", name: "Bay Chetay Ka Sheermal", variants: [{ label: "Standard", price: 150 }] },
+        { id: "sheermal", name: "Sheermal", variants: [{ label: "Standard", price: 150 }] },
+        { id: "chapati", name: "Chapati", variants: [{ label: "Standard", price: 50 }] }
+      ]
+    },
+    {
+      category: "Desserts",
+      subtitle: "Life is too short to skip",
+      emoji: "🍮",
+      items: [
+        { id: "crispy-jalebi", name: "Crispy Jalebi", variants: [{ label: "Standard", price: 350 }] },
+        { id: "hot-gulab-jamuns", name: "Hot Gulab Jamuns", variants: [{ label: "Standard", price: 350 }] },
+        { id: "suji-halwa", name: "Suji Halwa", variants: [{ label: "Standard", price: 300 }] }
+      ]
+    },
+    {
+      category: "Drinks",
+      subtitle: "Not to get drunk",
+      emoji: "🍹",
+      items: [
+        { id: "carbonated-drinks", name: "Carbonated Drinks", variants: [{ label: "Standard", price: 150 }] },
+        { id: "water", name: "Water", variants: [{ label: "Large (L)", price: 150 }, { label: "Small (S)", price: 100 }] },
+        { id: "fresh-lime", name: "Fresh Lime", variants: [{ label: "Standard", price: 180 }] },
+        { id: "pina-colada", name: "Pina Colada", variants: [{ label: "Standard", price: 400 }] },
+        { id: "mint-lemonade", name: "Mint Lemonade", variants: [{ label: "Standard", price: 350 }] }
+      ]
+    },
+    {
+      category: "On the Side",
+      subtitle: "Accompaniments & Sides",
+      emoji: "🥗",
+      items: [
+        { id: "zeera-raita", name: "Zeera Raita", variants: [{ label: "Standard", price: 250 }] },
+        { id: "plain-rice", name: "Plain Rice", variants: [{ label: "Standard", price: 300 }] },
+        { id: "veg-fried-rice", name: "Vegetable Fried Rice", variants: [{ label: "Standard", price: 450 }] },
+        { id: "french-fries", name: "French Fries", variants: [{ label: "Standard", price: 400 }] },
+        { id: "fresh-salad", name: "Fresh Salad", variants: [{ label: "Standard", price: 250 }] }
+      ]
+    }
+  ];
+
+  let activeCategory = "All";
+  let selectedVariantIndex = {};
+  let itemNotes = {};
+  let cart = {};
+
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function init() {
+    try {
+      renderTabs();
+      renderMenu();
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.addEventListener("input", renderMenu);
+    } catch (err) {
+      document.getElementById("menuContainer").innerHTML =
+        `<p style="color:#ff8c33; padding:20px;">Display error: ${escapeAttr(err.message)}</p>`;
+    }
+  }
+
+  function renderTabs() {
+    const tabsEl = document.getElementById("categoryTabs");
+    const categories = ["All", ...MENU_DATA.map(c => c.category)];
+    tabsEl.innerHTML = categories.map(cat => {
+      const safeJs = cat.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      return `<button type="button" class="tab ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${safeJs}')">${escapeAttr(cat)}</button>`;
+    }).join("");
+  }
+
+  function setCategory(cat) {
+    activeCategory = cat;
+    renderTabs();
+    renderMenu();
+  }
+
+  function selectVariant(itemId, idx) {
+    selectedVariantIndex[itemId] = idx;
+    renderMenu();
+  }
+
+  function toggleNote(itemId) {
+    const el = document.getElementById(`note-${itemId}`);
+    if (el) {
+      el.classList.toggle("show");
+      if (el.classList.contains("show")) el.focus();
+    }
+  }
+
+  function updateItemNote(itemId, val) {
+    itemNotes[itemId] = val;
+  }
+
+  function getCartKey(item, variant) {
+    return `${item.id}__${variant.label}`;
+  }
+
+  function changeQty(itemId, variantIdx, delta) {
+    let foundItem = null;
+    for (const cat of MENU_DATA) {
+      const m = cat.items.find(i => i.id === itemId);
+      if (m) { foundItem = m; break; }
+    }
+    if (!foundItem) return;
+
+    const variant = foundItem.variants[variantIdx];
+    const key = getCartKey(foundItem, variant);
+    const currentQty = cart[key] ? cart[key].qty : 0;
+    const nextQty = currentQty + delta;
+
+    if (nextQty <= 0) {
+      delete cart[key];
+    } else {
+      cart[key] = {
+        id: foundItem.id,
+        name: foundItem.name,
+        variant: variant.label,
+        price: variant.price,
+        qty: nextQty
+      };
+    }
+    renderMenu();
+    updateCartBar();
+  }
+
+  function renderMenu() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const container = document.getElementById("menuContainer");
+    let html = "";
+
+    MENU_DATA.forEach(section => {
+      if (activeCategory !== "All" && section.category !== activeCategory) return;
+
+      const filteredItems = section.items.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        (item.desc && item.desc.toLowerCase().includes(query)) ||
+        section.category.toLowerCase().includes(query)
+      );
+
+      if (!filteredItems.length) return;
+
+      html += `
+        <section class="category-section">
+          <h2 class="category-title">${section.emoji} ${escapeAttr(section.category)}</h2>
+          <div class="category-sub">${escapeAttr(section.subtitle)}</div>
+          <div class="grid">
+            ${filteredItems.map(item => {
+              const vIdx = selectedVariantIndex[item.id] ?? 0;
+              const activeVar = item.variants[vIdx];
+              const key = getCartKey(item, activeVar);
+              const qty = cart[key] ? cart[key].qty : 0;
+              const noteVal = itemNotes[item.id] || "";
+
+              return `
+                <div class="card">
+                  <div>
+                    <div class="card-top">
+                      <div class="dish-thumb">${item.img ? `<img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.name)}">` : section.emoji}</div>
+                      <div class="dish-info">
+                        <h3>${escapeAttr(item.name)}</h3>
+                        ${item.desc ? `<div class="dish-desc">${escapeAttr(item.desc)}</div>` : ""}
+                        <div class="dish-price">Rs. ${activeVar.price.toLocaleString()}/-</div>
+                      </div>
+                    </div>
+
+                    ${item.variants.length > 1 ? `
+                      <div class="variant-row">
+                        ${item.variants.map((v, idx) => `
+                          <button type="button" class="variant-btn ${idx === vIdx ? "active" : ""}" onclick="selectVariant('${item.id}', ${idx})">
+                            ${escapeAttr(v.label)} (Rs. ${v.price})
+                          </button>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+                  </div>
+
+                  <div>
+                    <div class="card-actions">
+                      <button type="button" class="note-toggle" onclick="toggleNote('${item.id}')">+ Add dish note</button>
+                      <div class="qty-box">
+                        ${qty === 0 ? `
+                          <button type="button" class="btn-add" onclick="changeQty('${item.id}', ${vIdx}, 1)">+ Add</button>
+                        ` : `
+                          <button type="button" class="qty-btn" onclick="changeQty('${item.id}', ${vIdx}, -1)">&minus;</button>
+                          <span class="qty-val">${qty}</span>
+                          <button type="button" class="qty-btn" onclick="changeQty('${item.id}', ${vIdx}, 1)">+</button>
+                        `}
+                      </div>
+                    </div>
+                    <input
+                      type="text"
+                      id="note-${item.id}"
+                      class="item-note-input ${noteVal ? "show" : ""}"
+                      placeholder="e.g. Less spicy, extra masala..."
+                      value="${escapeAttr(noteVal)}"
+                      oninput="updateItemNote('${item.id}', this.value)"
+                    />
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    });
+
+    container.innerHTML = html || `<p style="color:var(--muted); text-align:center; padding:40px 0;">No dishes matched your search.</p>`;
+  }
+
+  function updateCartBar() {
+    const entries = Object.values(cart);
+    const totalQty = entries.reduce((sum, item) => sum + item.qty, 0);
+    const totalPrice = entries.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+    const bar = document.getElementById("cartBar");
+    if (totalQty > 0) {
+      bar.classList.add("show");
+      document.getElementById("cartCountText").textContent = `${totalQty} Item${totalQty > 1 ? "s" : ""}`;
+      document.getElementById("cartTotalText").textContent = `Rs. ${totalPrice.toLocaleString()}`;
+    } else {
+      bar.classList.remove("show");
+    }
+  }
+
+  function openModal() {
+    renderModalCart();
+    document.getElementById("checkoutModal").classList.add("show");
+  }
+
+  function closeModal() {
+    document.getElementById("checkoutModal").classList.remove("show");
+  }
+
+  function toggleTableField() {
+    const type = document.getElementById("orderType").value;
+    document.getElementById("tableFieldGroup").style.display = type === "Dine-In" ? "block" : "none";
+  }
+
+  function renderModalCart() {
+    const listEl = document.getElementById("cartItemsList");
+    const entries = Object.entries(cart);
+
+    if (!entries.length) {
+      closeModal();
+      return;
+    }
+
+    let total = 0;
+    listEl.innerHTML = entries.map(([key, item]) => {
+      const lineTotal = item.qty * item.price;
+      total += lineTotal;
+      const spec = itemNotes[item.id] ? ` • Note: ${escapeAttr(itemNotes[item.id])}` : "";
+      return `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-title">${item.qty}&times; ${escapeAttr(item.name)} ${item.variant !== "Standard" ? `(${escapeAttr(item.variant)})` : ""}</div>
+            <div class="cart-item-meta">Rs. ${item.price} each${spec}</div>
+          </div>
+          <div style="font-weight:700; color:var(--accent);">Rs. ${lineTotal.toLocaleString()}</div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("modalTotal").textContent = `Rs. ${total.toLocaleString()}/-`;
+  }
+
+  function sendWhatsAppOrder() {
+    const entries = Object.values(cart);
+    if (!entries.length) return;
+
+    const orderType = document.getElementById("orderType").value;
+    const tableNum = document.getElementById("tableNumber").value.trim();
+    const custName = document.getElementById("customerName").value.trim();
+    const generalNotes = document.getElementById("orderNotes").value.trim();
+
+    let total = 0;
+    let lines = [];
+    lines.push("*NEW ORDER — GRAND BAR BQ*");
+    lines.push(`*Order Type:* ${orderType}`);
+    if (orderType === "Dine-In" && tableNum) lines.push(`*Table:* ${tableNum}`);
+    if (custName) lines.push(`*Customer:* ${custName}`);
+    lines.push("────────────────────");
+
+    entries.forEach((item, idx) => {
+      const lineTotal = item.qty * item.price;
+      total += lineTotal;
+      const variantTag = item.variant !== "Standard" ? ` [${item.variant}]` : "";
+      lines.push(`${idx + 1}. *${item.name}${variantTag}* × ${item.qty} = Rs. ${lineTotal}`);
+      if (itemNotes[item.id] && itemNotes[item.id].trim()) {
+        lines.push(`   _Spec: ${itemNotes[item.id].trim()}_`);
+      }
+    });
+
+    lines.push("────────────────────");
+    lines.push(`*Estimated Total:* Rs. ${total.toLocaleString()}/- (+ Govt. Taxes)`);
+    if (generalNotes) {
+      lines.push(`*Kitchen Instructions:* ${generalNotes}`);
+    }
+
+    const message = encodeURIComponent(lines.join("\n"));
+    const url = `https://wa.me/${KITCHEN_WHATSAPP}?text=${message}`;
+    window.open(url, "_blank");
+  }
+
+  window.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
