@@ -3,742 +3,497 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grand Bar BQ — Digital Menu & Order</title>
+  <title>Grand Bar BQ — Menu</title>
   <style>
-    :root {
-      --bg: #12100e;
-      --surface: #1d1916;
-      --surface-2: #28221e;
-      --border: #3a312b;
-      --accent: #e87a24;
-      --whatsapp: #25d366;
-      --text: #f7f3ef;
-      --muted: #b5a99e;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 110px; line-height: 1.45; }
-
-    header {
-      background: linear-gradient(135deg, #2a180d 0%, #14110f 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 16px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .brand { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; }
-    .brand h1 { font-size: 1.45rem; letter-spacing: 0.4px; color: #fff; }
-    .brand span { font-size: 0.8rem; color: var(--accent); font-weight: 600; display: block; }
-    .tax-note { font-size: 0.72rem; color: var(--muted); max-width: 900px; margin: 6px auto 0; }
-
-    .controls { max-width: 900px; margin: 14px auto 0; }
-    .search-box {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 0 4px;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .tab.active { background: var(--accent); color: #12100e; border-color: var(--accent); font-weight: 700; }
-
-    main { max-width: 900px; margin: 0 auto; padding: 14px 16px; }
-    .category-section { margin-bottom: 26px; }
-    .category-title {
-      font-size: 1.15rem;
-      color: var(--accent);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .category-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .card-top { display: flex; gap: 12px; align-items: flex-start; }
-    .dish-thumb {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-    .dish-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .dish-info h3 { font-size: 0.98rem; font-weight: 650; color: #fff; }
-    .dish-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
-    .dish-price { font-size: 0.92rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
-
-    .variant-row { display: flex; gap: 6px; margin-top: 4px; }
-    .variant-btn {
-      flex: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .variant-btn.active { border-color: var(--accent); color: #fff; background: rgba(232, 122, 36, 0.16); font-weight: 600; }
-
-    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
-    .note-toggle {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-    .item-note-input {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      margin-top: 6px;
-      display: none;
-    }
-    .item-note-input.show { display: block; }
-
-    .qty-box { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-    .btn-add {
-      background: var(--accent);
-      color: #12100e;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .qty-val { font-size: 0.9rem; font-weight: 700; min-width: 18px; text-align: center; }
-
-    .cart-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 16px;
-      right: 16px;
-      max-width: 868px;
-      margin: 0 auto;
-      background: var(--accent);
-      color: #12100e;
-      padding: 14px 18px;
-      border-radius: 14px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
-      cursor: pointer;
-      z-index: 50;
-    }
-    .cart-bar.show { display: flex; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 60;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 20px 20px 0 0;
-      padding: 20px 18px 26px;
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .close-btn { background: var(--surface-2); border: 1px solid var(--border); color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-    .cart-item-title { font-size: 0.92rem; font-weight: 600; }
-    .cart-item-meta { font-size: 0.78rem; color: var(--muted); }
-
-    .field-group { margin-top: 12px; }
-    .field-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
-    .field-group input, .field-group select, .field-group textarea {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-    }
-
-    .total-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin: 16px 0;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .whatsapp-btn {
-      width: 100%;
-      background: var(--whatsapp);
-      color: #0b1f12;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #14110f; color: #f7f3ef; padding: 16px 16px 80px; line-height: 1.45; }
+    header { background: #26160c; border: 1px solid #42342b; border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    header h1 { font-size: 1.5rem; color: #fff; }
+    header p { font-size: 0.85rem; color: #e87a24; margin-top: 4px; }
+    .tax { font-size: 0.75rem; color: #b8aba0; margin-top: 6px; }
+    .cat { background: #1e1915; border: 1px solid #382e27; border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+    .cat h2 { font-size: 1.15rem; color: #e87a24; border-bottom: 1px solid #382e27; padding-bottom: 6px; margin-bottom: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #2e2620; }
+    .item:last-child { border-bottom: none; }
+    .item-name { font-weight: bold; font-size: 0.96rem; color: #fff; }
+    .item-desc { font-size: 0.8rem; color: #b8aba0; margin-top: 2px; }
+    .item-price { font-weight: bold; font-size: 0.9rem; color: #ff9843; text-align: right; white-space: nowrap; }
+    .wa-order { display: inline-block; margin-top: 5px; background: #25d366; color: #0b1f12; text-decoration: none; font-size: 0.78rem; font-weight: bold; padding: 5px 10px; border-radius: 6px; }
+    .sticky-wa { position: fixed; bottom: 12px; left: 12px; right: 12px; background: #25d366; color: #0b1f12; text-align: center; text-decoration: none; font-weight: bold; padding: 13px; border-radius: 10px; font-size: 0.98rem; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="brand">
-    <div>
-      <span>DIGITAL MENU &amp; TABLE ORDERING</span>
-      <h1>Grand Bar BQ</h1>
-    </div>
-    <div style="text-align:right; font-size:0.78rem; color:var(--muted);">
-      Instant Kitchen<br><strong style="color:var(--whatsapp);">WhatsApp Order</strong>
-    </div>
-  </div>
-  <div class="tax-note">* All prices are in PKR and subject to applicable Govt. taxes.</div>
-  <div class="controls">
-    <input type="text" id="searchInput" class="search-box" placeholder="Search Karahi, Tikka, Kebab, Naan, Drinks..." />
-    <div class="tabs" id="categoryTabs"></div>
-  </div>
+  <h1>Grand Bar BQ</h1>
+  <p>Digital Menu &amp; Kitchen WhatsApp Ordering (03491280070)</p>
+  <div class="tax">All prices are in PKR and subject to applicable Govt. taxes.</div>
 </header>
 
-<main id="menuContainer">Loading menu...</main>
-
-<div class="cart-bar" id="cartBar" onclick="openModal()">
-  <span id="cartCountText">0 Items</span>
-  <span>Review &amp; Send to Kitchen &rarr;</span>
-  <span id="cartTotalText">Rs. 0</span>
-</div>
-
-<div class="modal-backdrop" id="checkoutModal">
-  <div class="modal">
-    <div class="modal-header">
-      <h2>Your Order Summary</h2>
-      <button class="close-btn" onclick="closeModal()">&#10005;</button>
+<section class="cat">
+  <h2>Love at first bite</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">BBQ Chicken Wings</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20BBQ%20Chicken%20Wings%20(Rs.%20650)">Order on WhatsApp</a>
     </div>
-
-    <div id="cartItemsList"></div>
-
-    <div class="field-group">
-      <label>Order Type</label>
-      <select id="orderType" onchange="toggleTableField()">
-        <option value="Dine-In">Dine-In (At Restaurant Table)</option>
-        <option value="Takeaway">Takeaway / Pickup</option>
-      </select>
-    </div>
-
-    <div class="field-group" id="tableFieldGroup">
-      <label>Table Number</label>
-      <input type="text" id="tableNumber" placeholder="e.g. Table 4" />
-    </div>
-
-    <div class="field-group">
-      <label>Customer Name (Optional)</label>
-      <input type="text" id="customerName" placeholder="Your name" />
-    </div>
-
-    <div class="field-group">
-      <label>Kitchen Specifications / Cooking Instructions</label>
-      <textarea id="orderNotes" rows="2" placeholder="e.g. Medium spicy, extra raita, serve naan hot..."></textarea>
-    </div>
-
-    <div class="total-row">
-      <span>Estimated Subtotal</span>
-      <span id="modalTotal">Rs. 0</span>
-    </div>
-
-    <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">
-      Send Order on WhatsApp to Kitchen
-    </button>
+    <div class="item-price">Rs. 650/-</div>
   </div>
-</div>
+  <div class="item">
+    <div>
+      <div class="item-name">Shish Tawook</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Shish%20Tawook%20(Rs.%20650)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 650/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Hummus with Grilled Pita</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Hummus%20with%20Grilled%20Pita%20(Rs.%201000)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1000/-</div>
+  </div>
+</section>
 
-<script>
-  const KITCHEN_WHATSAPP = "923491280070";
+<section class="cat">
+  <h2>Meet with meat</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Chicken Reshmi Kebab</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chicken%20Reshmi%20Kebab%20(Rs.%20999)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 999/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Beef Seekh Kebab</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Beef%20Seekh%20Kebab%20(Rs.%201050)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1050/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Beef Dhaga Kebab</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Beef%20Dhaga%20Kebab%20(Rs.%201050)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1050/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Grand Beef Fry Kebab</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Grand%20Beef%20Fry%20Kebab%20(Rs.%201200)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1200/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Mutton Chops</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Mutton%20Chops%20(Rs.%202200)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 2200/-</div>
+  </div>
+</section>
 
-  const MENU_DATA = [
-    {
-      category: "Love at First Bite",
-      subtitle: "Starters & Appetizers",
-      emoji: "🍗",
-      items: [
-        { id: "bbq-wings", name: "BBQ Chicken Wings", variants: [{ label: "Standard", price: 650 }] },
-        { id: "shish-tawook", name: "Shish Tawook", variants: [{ label: "Standard", price: 650 }] },
-        { id: "hummus-pita", name: "Hummus with Grilled Pita", variants: [{ label: "Standard", price: 1000 }] }
-      ]
-    },
-    {
-      category: "Meet with Meat",
-      subtitle: "Signature Kebabs & Chops",
-      emoji: "🍢",
-      items: [
-        { id: "chicken-reshmi", name: "Chicken Reshmi Kebab", variants: [{ label: "Standard", price: 999 }] },
-        { id: "beef-seekh", name: "Beef Seekh Kebab", variants: [{ label: "Standard", price: 1050 }] },
-        { id: "beef-dhaga", name: "Beef Dhaga Kebab", variants: [{ label: "Standard", price: 1050 }] },
-        { id: "grand-beef-fry", name: "Grand Beef Fry Kebab", variants: [{ label: "Standard", price: 1200 }] },
-        { id: "mutton-chops", name: "Mutton Chops", variants: [{ label: "Standard", price: 2200 }] }
-      ]
-    },
-    {
-      category: "On the Spear",
-      subtitle: "Charcoal BBQ & Rotisserie",
-      emoji: "🔥",
-      items: [
-        { id: "chicken-tikka", name: "Chicken Tikka", variants: [{ label: "Standard", price: 550 }] },
-        { id: "chicken-malai-boti", name: "Chicken Malai Boti", variants: [{ label: "Standard", price: 999 }] },
-        { id: "chicken-chatakh-boti", name: "Chicken Chatakh Boti", variants: [{ label: "Standard", price: 999 }] },
-        { id: "grilled-chicken-liver", name: "Grilled Chicken Liver", variants: [{ label: "Standard", price: 600 }] },
-        { id: "beef-behari-boti", name: "Beef Behari Boti", variants: [{ label: "Standard", price: 1050 }] },
-        { id: "rotisserie-chicken", name: "Rotisserie Chicken", desc: "Served with baked potatoes", variants: [{ label: "Half", price: 1200 }, { label: "Full", price: 2400 }] }
-      ]
-    },
-    {
-      category: "From the Fire to the Frypan",
-      subtitle: "Karahi & Tawa Specialties",
-      emoji: "🥘",
-      items: [
-        { id: "peshawari-chicken", name: "Peshawari Chicken Karahi", variants: [{ label: "Half", price: 1200 }, { label: "Full", price: 2400 }] },
-        { id: "swati-white-chicken", name: "Swati White Chicken Karahi", variants: [{ label: "Half", price: 1300 }, { label: "Full", price: 2500 }] },
-        { id: "black-pepper-chicken", name: "Black Pepper Chicken Karahi", variants: [{ label: "Half", price: 1300 }, { label: "Full", price: 2400 }] },
-        { id: "shahi-koyla-chicken", name: "Shahi Koyla Chicken Karahi", variants: [{ label: "Half", price: 1300 }, { label: "Full", price: 2400 }] },
-        { id: "peshawari-mutton", name: "Peshawari Mutton Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
-        { id: "mughlai-mutton", name: "Mughlai Mutton Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
-        { id: "shinwari-mutton", name: "Shinwari Mutton Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
-        { id: "prawns-karahi", name: "Prawns Karahi", variants: [{ label: "Half", price: 2200 }, { label: "Full", price: 3900 }] },
-        { id: "chapli-kebab", name: "Chapli Kebab", desc: "Takhatbai Style", variants: [{ label: "Standard", price: 800 }] }
-      ]
-    },
-    {
-      category: "Potluck",
-      subtitle: "Handi, Nihari & Traditional Curries",
-      emoji: "🍲",
-      items: [
-        { id: "chicken-makhni-handi", name: "Chicken Makhni Handi", variants: [{ label: "Standard", price: 2000 }] },
-        { id: "chicken-paneer-reshmi", name: "Chicken Paneer Reshmi Handi", variants: [{ label: "Standard", price: 2000 }] },
-        { id: "brain-masala", name: "Brain Masala", variants: [{ label: "Standard", price: 1500 }] },
-        { id: "mix-katakat", name: "Mix Katakat", variants: [{ label: "Standard", price: 1500 }] },
-        { id: "akbari-nihari", name: "Akbari Nihari", variants: [{ label: "Standard", price: 750 }] },
-        { id: "akbari-shahi-nihari", name: "Akbari Shahi Nihari", desc: "Maghaz & Nalli", variants: [{ label: "Standard", price: 1200 }] },
-        { id: "palak-paneer", name: "Palak Paneer", variants: [{ label: "Standard", price: 900 }] },
-        { id: "alo-tarkari", name: "Alo Tarkari", variants: [{ label: "Standard", price: 450 }] },
-        { id: "shahi-sabzi-mix", name: "Shahi Sabzi Mix", variants: [{ label: "Standard", price: 350 }] }
-      ]
-    },
-    {
-      category: "Native Jetty Specials",
-      subtitle: "Fresh Seafood & Grill",
-      emoji: "🐟",
-      items: [
-        { id: "flamed-pomfret", name: "Flamed Pomfret", variants: [{ label: "Standard", price: 2800 }] },
-        { id: "surmai-tawa", name: "Surmai Tawa", variants: [{ label: "Standard", price: 1500 }] },
-        { id: "grilled-fish", name: "Grilled Fish", variants: [{ label: "Standard", price: 2700 }] },
-        { id: "grilled-bbq-prawns", name: "Grilled BBQ Prawns", variants: [{ label: "Standard", price: 2200 }] }
-      ]
-    },
-    {
-      category: "Chaawal ke Saath",
-      subtitle: "All items served with rice",
-      emoji: "🍚",
-      items: [
-        { id: "smoked-mongolian-beef", name: "Smoked Mongolian Beef", desc: "Served with rice", variants: [{ label: "Standard", price: 1200 }] },
-        { id: "kashmiri-chicken", name: "Sweet & Spicy Kashmiri Chicken", desc: "Served with rice", variants: [{ label: "Standard", price: 1200 }] }
-      ]
-    },
-    {
-      category: "Tawa & Tandoor",
-      subtitle: "Freshly Baked Breads",
-      emoji: "🫓",
-      items: [
-        { id: "plain-naan", name: "Plain Naan", variants: [{ label: "Standard", price: 55 }] },
-        { id: "roghni-naan", name: "Roghni Naan", variants: [{ label: "Standard", price: 90 }] },
-        { id: "garlic-naan", name: "Garlic Naan", variants: [{ label: "Standard", price: 90 }] },
-        { id: "khandhari-naan", name: "Khandhari Naan", variants: [{ label: "Standard", price: 150 }] },
-        { id: "puri-paratha", name: "Puri Paratha", variants: [{ label: "Standard", price: 150 }] },
-        { id: "bay-chetay-sheermal", name: "Bay Chetay Ka Sheermal", variants: [{ label: "Standard", price: 150 }] },
-        { id: "sheermal", name: "Sheermal", variants: [{ label: "Standard", price: 150 }] },
-        { id: "chapati", name: "Chapati", variants: [{ label: "Standard", price: 50 }] }
-      ]
-    },
-    {
-      category: "Desserts",
-      subtitle: "Life is too short to skip",
-      emoji: "🍮",
-      items: [
-        { id: "crispy-jalebi", name: "Crispy Jalebi", variants: [{ label: "Standard", price: 350 }] },
-        { id: "hot-gulab-jamuns", name: "Hot Gulab Jamuns", variants: [{ label: "Standard", price: 350 }] },
-        { id: "suji-halwa", name: "Suji Halwa", variants: [{ label: "Standard", price: 300 }] }
-      ]
-    },
-    {
-      category: "Drinks",
-      subtitle: "Not to get drunk",
-      emoji: "🍹",
-      items: [
-        { id: "carbonated-drinks", name: "Carbonated Drinks", variants: [{ label: "Standard", price: 150 }] },
-        { id: "water", name: "Water", variants: [{ label: "Large (L)", price: 150 }, { label: "Small (S)", price: 100 }] },
-        { id: "fresh-lime", name: "Fresh Lime", variants: [{ label: "Standard", price: 180 }] },
-        { id: "pina-colada", name: "Pina Colada", variants: [{ label: "Standard", price: 400 }] },
-        { id: "mint-lemonade", name: "Mint Lemonade", variants: [{ label: "Standard", price: 350 }] }
-      ]
-    },
-    {
-      category: "On the Side",
-      subtitle: "Accompaniments & Sides",
-      emoji: "🥗",
-      items: [
-        { id: "zeera-raita", name: "Zeera Raita", variants: [{ label: "Standard", price: 250 }] },
-        { id: "plain-rice", name: "Plain Rice", variants: [{ label: "Standard", price: 300 }] },
-        { id: "veg-fried-rice", name: "Vegetable Fried Rice", variants: [{ label: "Standard", price: 450 }] },
-        { id: "french-fries", name: "French Fries", variants: [{ label: "Standard", price: 400 }] },
-        { id: "fresh-salad", name: "Fresh Salad", variants: [{ label: "Standard", price: 250 }] }
-      ]
-    }
-  ];
+<section class="cat">
+  <h2>On the spear</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Chicken Tikka</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chicken%20Tikka%20(Rs.%20550)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 550/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Chicken Malai Boti</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chicken%20Malai%20Boti%20(Rs.%20999)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 999/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Chicken Chatakh Boti</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chicken%20Chatakh%20Boti%20(Rs.%20999)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 999/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Grilled Chicken Liver</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Grilled%20Chicken%20Liver%20(Rs.%20600)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 600/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Beef Behari Boti</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Beef%20Behari%20Boti%20(Rs.%201050)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1050/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Rotisserie Chicken</div>
+      <div class="item-desc">Served with baked potatoes</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Rotisserie%20Chicken%20Half%20(Rs.%201200)%20/%20Full%20(Rs.%202400)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 1200<br>Full: Rs. 2400</div>
+  </div>
+</section>
 
-  let activeCategory = "All";
-  let selectedVariantIndex = {};
-  let itemNotes = {};
-  let cart = {};
+<section class="cat">
+  <h2>From the fire to the frypan — Karahi</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Peshawari Chicken</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Peshawari%20Chicken%20Karahi%20(Half%201200%20/%20Full%202400)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 1200/-<br>Full: Rs. 2400/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Swati White Chicken</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Swati%20White%20Chicken%20Karahi%20(Half%201300%20/%20Full%202500)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 1300/-<br>Full: Rs. 2500/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Black Pepper Chicken</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Black%20Pepper%20Chicken%20Karahi%20(Half%201300%20/%20Full%202400)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 1300/-<br>Full: Rs. 2400/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Shahi Koyla Chicken</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Shahi%20Koyla%20Chicken%20Karahi%20(Half%201300%20/%20Full%202400)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 1300/-<br>Full: Rs. 2400/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Peshawari Mutton</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Peshawari%20Mutton%20Karahi%20(Half%202200%20/%20Full%203900)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 2200/-<br>Full: Rs. 3900/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Mughlai Mutton</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Mughlai%20Mutton%20Karahi%20(Half%202200%20/%20Full%203900)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 2200/-<br>Full: Rs. 3900/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Shinwari Mutton</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Shinwari%20Mutton%20Karahi%20(Half%202200%20/%20Full%203900)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 2200/-<br>Full: Rs. 3900/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Prawns</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Prawns%20Karahi%20(Half%202200%20/%20Full%203900)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Half: Rs. 2200/-<br>Full: Rs. 3900/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Chapli Kebab</div>
+      <div class="item-desc">Takhatbai Style</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chapli%20Kebab%20Takhatbai%20Style%20(Rs.%20800)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 800/-</div>
+  </div>
+</section>
 
-  function escapeAttr(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
+<section class="cat">
+  <h2>Potluck</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Chicken Makhni Handi</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chicken%20Makhni%20Handi%20(Rs.%202000)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 2000/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Chicken Paneer Reshmi Handi</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chicken%20Paneer%20Reshmi%20Handi%20(Rs.%202000)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 2000/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Brain Masala</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Brain%20Masala%20(Rs.%201500)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1500/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Mix Katakat</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Mix%20Katakat%20(Rs.%201500)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1500/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Akbari Nihari</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Akbari%20Nihari%20(Rs.%20750)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 750/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Akbari Shahi Nihari</div>
+      <div class="item-desc">Maghaz &amp; Nalli</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Akbari%20Shahi%20Nihari%20Maghaz%20%26%20Nalli%20(Rs.%201200)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1200/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Palak Paneer</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Palak%20Paneer%20(Rs.%20900)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 900/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Alo Tarkari</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Alo%20Tarkari%20(Rs.%20450)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 450/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Shahi Sabzi Mix</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Shahi%20Sabzi%20Mix%20(Rs.%20350)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 350/-</div>
+  </div>
+</section>
 
-  function init() {
-    try {
-      renderTabs();
-      renderMenu();
-      const searchEl = document.getElementById("searchInput");
-      if (searchEl) searchEl.addEventListener("input", renderMenu);
-    } catch (err) {
-      document.getElementById("menuContainer").innerHTML =
-        `<p style="color:#ff8c33; padding:20px;">Display error: ${escapeAttr(err.message)}</p>`;
-    }
-  }
+<section class="cat">
+  <h2>Native jetty specials</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Flamed Pomfret</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Flamed%20Pomfret%20(Rs.%202800)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 2800/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Surmai Tawa</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Surmai%20Tawa%20(Rs.%201500)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1500/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Grilled Fish</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Grilled%20Fish%20(Rs.%202700)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 2700/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Grilled BBQ Prawns</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Grilled%20BBQ%20Prawns%20(Rs.%202200)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 2200/-</div>
+  </div>
+</section>
 
-  function renderTabs() {
-    const tabsEl = document.getElementById("categoryTabs");
-    const categories = ["All", ...MENU_DATA.map(c => c.category)];
-    tabsEl.innerHTML = categories.map(cat => {
-      const safeJs = cat.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      return `<button type="button" class="tab ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${safeJs}')">${escapeAttr(cat)}</button>`;
-    }).join("");
-  }
+<section class="cat">
+  <h2>Chaawal ke saath</h2>
+  <div class="item-desc" style="margin-bottom:8px;">All items served with rice</div>
+  <div class="item">
+    <div>
+      <div class="item-name">Smoked Mongolian Beef</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Smoked%20Mongolian%20Beef%20with%20Rice%20(Rs.%201200)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1200/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Sweet &amp; Spicy Kashmiri Chicken</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Sweet%20%26%20Spicy%20Kashmiri%20Chicken%20with%20Rice%20(Rs.%201200)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 1200/-</div>
+  </div>
+</section>
 
-  function setCategory(cat) {
-    activeCategory = cat;
-    renderTabs();
-    renderMenu();
-  }
+<section class="cat">
+  <h2>Tawa &amp; tandoor</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Plain Naan</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Plain%20Naan%20(Rs.%2055)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 55/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Roghni Naan</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Roghni%20Naan%20(Rs.%2090)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 90/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Garlic Naan</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Garlic%20Naan%20(Rs.%2090)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 90/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Khandhari Naan</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Khandhari%20Naan%20(Rs.%20150)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 150/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Puri Paratha</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Puri%20Paratha%20(Rs.%20150)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 150/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Bay Chetay Ka Sheermal</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Bay%20Chetay%20Ka%20Sheermal%20(Rs.%20150)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 150/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Sheermal</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Sheermal%20(Rs.%20150)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 150/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Chapati</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Chapati%20(Rs.%2050)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 50/-</div>
+  </div>
+</section>
 
-  function selectVariant(itemId, idx) {
-    selectedVariantIndex[itemId] = idx;
-    renderMenu();
-  }
+<section class="cat">
+  <h2>Desserts — Life is too short to skip</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Crispy Jalebi</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Crispy%20Jalebi%20(Rs.%20350)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 350/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Hot Gulab Jamuns</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Hot%20Gulab%20Jamuns%20(Rs.%20350)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 350/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Suji Halwa</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Suji%20Halwa%20(Rs.%20300)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 300/-</div>
+  </div>
+</section>
 
-  function toggleNote(itemId) {
-    const el = document.getElementById(`note-${itemId}`);
-    if (el) {
-      el.classList.toggle("show");
-      if (el.classList.contains("show")) el.focus();
-    }
-  }
+<section class="cat">
+  <h2>Drinks — Not to get drunk</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Carbonated Drinks</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Carbonated%20Drinks%20(Rs.%20150)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 150/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Water</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Water%20(Large%20150%20/%20Small%20100)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">(L) Rs. 150/-<br>(S) Rs. 100/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Fresh Lime</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Fresh%20Lime%20(Rs.%20180)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 180/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Pina Colada</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Pina%20Colada%20(Rs.%20400)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 400/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Mint Lemonade</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Mint%20Lemonade%20(Rs.%20350)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 350/-</div>
+  </div>
+</section>
 
-  function updateItemNote(itemId, val) {
-    itemNotes[itemId] = val;
-  }
+<section class="cat">
+  <h2>On the side</h2>
+  <div class="item">
+    <div>
+      <div class="item-name">Zeera Raita</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Zeera%20Raita%20(Rs.%20250)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 250/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Plain Rice</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Plain%20Rice%20(Rs.%20300)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 300/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Vegetable Fried Rice</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Vegetable%20Fried%20Rice%20(Rs.%20450)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 450/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">French Fries</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20French%20Fries%20(Rs.%20400)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 400/-</div>
+  </div>
+  <div class="item">
+    <div>
+      <div class="item-name">Fresh Salad</div>
+      <a class="wa-order" href="https://wa.me/923491280070?text=Order%20-%20Grand%20Bar%20BQ%3A%20Fresh%20Salad%20(Rs.%20250)">Order on WhatsApp</a>
+    </div>
+    <div class="item-price">Rs. 250/-</div>
+  </div>
+</section>
 
-  function getCartKey(item, variant) {
-    return `${item.id}__${variant.label}`;
-  }
+<a class="sticky-wa" href="https://wa.me/923491280070?text=Hello%20Grand%20Bar%20BQ%2C%20I%20want%20to%20place%20an%20order%20(Table%20%23%20%2F%20Specifications)%3A%20">
+  Chat &amp; Place Order on WhatsApp
+</a>
 
-  function changeQty(itemId, variantIdx, delta) {
-    let foundItem = null;
-    for (const cat of MENU_DATA) {
-      const m = cat.items.find(i => i.id === itemId);
-      if (m) { foundItem = m; break; }
-    }
-    if (!foundItem) return;
-
-    const variant = foundItem.variants[variantIdx];
-    const key = getCartKey(foundItem, variant);
-    const currentQty = cart[key] ? cart[key].qty : 0;
-    const nextQty = currentQty + delta;
-
-    if (nextQty <= 0) {
-      delete cart[key];
-    } else {
-      cart[key] = {
-        id: foundItem.id,
-        name: foundItem.name,
-        variant: variant.label,
-        price: variant.price,
-        qty: nextQty
-      };
-    }
-    renderMenu();
-    updateCartBar();
-  }
-
-  function renderMenu() {
-    const query = document.getElementById("searchInput").value.trim().toLowerCase();
-    const container = document.getElementById("menuContainer");
-    let html = "";
-
-    MENU_DATA.forEach(section => {
-      if (activeCategory !== "All" && section.category !== activeCategory) return;
-
-      const filteredItems = section.items.filter(item =>
-        item.name.toLowerCase().includes(query) ||
-        (item.desc && item.desc.toLowerCase().includes(query)) ||
-        section.category.toLowerCase().includes(query)
-      );
-
-      if (!filteredItems.length) return;
-
-      html += `
-        <section class="category-section">
-          <h2 class="category-title">${section.emoji} ${escapeAttr(section.category)}</h2>
-          <div class="category-sub">${escapeAttr(section.subtitle)}</div>
-          <div class="grid">
-            ${filteredItems.map(item => {
-              const vIdx = selectedVariantIndex[item.id] ?? 0;
-              const activeVar = item.variants[vIdx];
-              const key = getCartKey(item, activeVar);
-              const qty = cart[key] ? cart[key].qty : 0;
-              const noteVal = itemNotes[item.id] || "";
-
-              return `
-                <div class="card">
-                  <div>
-                    <div class="card-top">
-                      <div class="dish-thumb">${item.img ? `<img src="${escapeAttr(item.img)}" alt="${escapeAttr(item.name)}">` : section.emoji}</div>
-                      <div class="dish-info">
-                        <h3>${escapeAttr(item.name)}</h3>
-                        ${item.desc ? `<div class="dish-desc">${escapeAttr(item.desc)}</div>` : ""}
-                        <div class="dish-price">Rs. ${activeVar.price.toLocaleString()}/-</div>
-                      </div>
-                    </div>
-
-                    ${item.variants.length > 1 ? `
-                      <div class="variant-row">
-                        ${item.variants.map((v, idx) => `
-                          <button type="button" class="variant-btn ${idx === vIdx ? "active" : ""}" onclick="selectVariant('${item.id}', ${idx})">
-                            ${escapeAttr(v.label)} (Rs. ${v.price})
-                          </button>
-                        `).join("")}
-                      </div>
-                    ` : ""}
-                  </div>
-
-                  <div>
-                    <div class="card-actions">
-                      <button type="button" class="note-toggle" onclick="toggleNote('${item.id}')">+ Add dish note</button>
-                      <div class="qty-box">
-                        ${qty === 0 ? `
-                          <button type="button" class="btn-add" onclick="changeQty('${item.id}', ${vIdx}, 1)">+ Add</button>
-                        ` : `
-                          <button type="button" class="qty-btn" onclick="changeQty('${item.id}', ${vIdx}, -1)">&minus;</button>
-                          <span class="qty-val">${qty}</span>
-                          <button type="button" class="qty-btn" onclick="changeQty('${item.id}', ${vIdx}, 1)">+</button>
-                        `}
-                      </div>
-                    </div>
-                    <input
-                      type="text"
-                      id="note-${item.id}"
-                      class="item-note-input ${noteVal ? "show" : ""}"
-                      placeholder="e.g. Less spicy, extra masala..."
-                      value="${escapeAttr(noteVal)}"
-                      oninput="updateItemNote('${item.id}', this.value)"
-                    />
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </section>
-      `;
-    });
-
-    container.innerHTML = html || `<p style="color:var(--muted); text-align:center; padding:40px 0;">No dishes matched your search.</p>`;
-  }
-
-  function updateCartBar() {
-    const entries = Object.values(cart);
-    const totalQty = entries.reduce((sum, item) => sum + item.qty, 0);
-    const totalPrice = entries.reduce((sum, item) => sum + item.qty * item.price, 0);
-
-    const bar = document.getElementById("cartBar");
-    if (totalQty > 0) {
-      bar.classList.add("show");
-      document.getElementById("cartCountText").textContent = `${totalQty} Item${totalQty > 1 ? "s" : ""}`;
-      document.getElementById("cartTotalText").textContent = `Rs. ${totalPrice.toLocaleString()}`;
-    } else {
-      bar.classList.remove("show");
-    }
-  }
-
-  function openModal() {
-    renderModalCart();
-    document.getElementById("checkoutModal").classList.add("show");
-  }
-
-  function closeModal() {
-    document.getElementById("checkoutModal").classList.remove("show");
-  }
-
-  function toggleTableField() {
-    const type = document.getElementById("orderType").value;
-    document.getElementById("tableFieldGroup").style.display = type === "Dine-In" ? "block" : "none";
-  }
-
-  function renderModalCart() {
-    const listEl = document.getElementById("cartItemsList");
-    const entries = Object.entries(cart);
-
-    if (!entries.length) {
-      closeModal();
-      return;
-    }
-
-    let total = 0;
-    listEl.innerHTML = entries.map(([key, item]) => {
-      const lineTotal = item.qty * item.price;
-      total += lineTotal;
-      const spec = itemNotes[item.id] ? ` • Note: ${escapeAttr(itemNotes[item.id])}` : "";
-      return `
-        <div class="cart-item">
-          <div>
-            <div class="cart-item-title">${item.qty}&times; ${escapeAttr(item.name)} ${item.variant !== "Standard" ? `(${escapeAttr(item.variant)})` : ""}</div>
-            <div class="cart-item-meta">Rs. ${item.price} each${spec}</div>
-          </div>
-          <div style="font-weight:700; color:var(--accent);">Rs. ${lineTotal.toLocaleString()}</div>
-        </div>
-      `;
-    }).join("");
-
-    document.getElementById("modalTotal").textContent = `Rs. ${total.toLocaleString()}/-`;
-  }
-
-  function sendWhatsAppOrder() {
-    const entries = Object.values(cart);
-    if (!entries.length) return;
-
-    const orderType = document.getElementById("orderType").value;
-    const tableNum = document.getElementById("tableNumber").value.trim();
-    const custName = document.getElementById("customerName").value.trim();
-    const generalNotes = document.getElementById("orderNotes").value.trim();
-
-    let total = 0;
-    let lines = [];
-    lines.push("*NEW ORDER — GRAND BAR BQ*");
-    lines.push(`*Order Type:* ${orderType}`);
-    if (orderType === "Dine-In" && tableNum) lines.push(`*Table:* ${tableNum}`);
-    if (custName) lines.push(`*Customer:* ${custName}`);
-    lines.push("────────────────────");
-
-    entries.forEach((item, idx) => {
-      const lineTotal = item.qty * item.price;
-      total += lineTotal;
-      const variantTag = item.variant !== "Standard" ? ` [${item.variant}]` : "";
-      lines.push(`${idx + 1}. *${item.name}${variantTag}* × ${item.qty} = Rs. ${lineTotal}`);
-      if (itemNotes[item.id] && itemNotes[item.id].trim()) {
-        lines.push(`   _Spec: ${itemNotes[item.id].trim()}_`);
-      }
-    });
-
-    lines.push("────────────────────");
-    lines.push(`*Estimated Total:* Rs. ${total.toLocaleString()}/- (+ Govt. Taxes)`);
-    if (generalNotes) {
-      lines.push(`*Kitchen Instructions:* ${generalNotes}`);
-    }
-
-    const message = encodeURIComponent(lines.join("\n"));
-    const url = `https://wa.me/${KITCHEN_WHATSAPP}?text=${message}`;
-    window.open(url, "_blank");
-  }
-
-  window.addEventListener("DOMContentLoaded", init);
-</script>
 </body>
 </html>
